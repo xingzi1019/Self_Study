@@ -51,9 +51,13 @@ select * from article where pubdate between "2019-01-01 10:30:00" and "2019-11-1
 insert into article values("2018:1:1",null),("2019:1:2 12:00:01","GOOD_BOOK");
 select * from article where name = null or pubdate > "2019:1:1 00:00:00";
 
+desc student;
 
+drop table student;
 
+create table student(id int PRIMARY key AUTO_INCREMENT,name varchar(20));
 
+select * from student;
 
 
 
