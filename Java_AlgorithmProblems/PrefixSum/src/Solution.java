@@ -1,3 +1,6 @@
+import java.util.HashMap;
+import java.util.Map;
+
 public class Solution {
     // 724 寻找数组的中心下标
     public int pivotIndex0(int[] nums) {
@@ -49,6 +52,25 @@ public class Solution {
 
     // 560 和为K的子数组
     public int subarraySum(int[] nums, int k) {
+        // 这题没单调性 不能用双指针优化
+        Map<Integer, Integer> hash = new HashMap<>();
+        hash.put(0, 1);
+        int sum = 0, ret = 0;
+        for (int x : nums) {
+            sum += x;
+            ret += hash.getOrDefault(sum - k, 0);
+            hash.put(sum, hash.getOrDefault(sum, 0) + 1);
+        }
+        return ret;
+    }
+
+    // 974
+    public int subarraysDivByK(int[] nums, int k) {
+        return 0;
+    }
+
+    public static void main() {
+        int[] nums = new int[]{0, 1, 2, 3, 4};
 
     }
 }
