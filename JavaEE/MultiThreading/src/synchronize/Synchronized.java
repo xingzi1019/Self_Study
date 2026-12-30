@@ -1,4 +1,4 @@
-package Status;
+package synchronize;
 
 //class Counter {
 //    public int count;
@@ -95,3 +95,9 @@ public class Synchronized {
         System.out.println(counter.count);
     }
 }
+// synchronized⽤的锁是存在Java对象头⾥的
+// 对象头是什么
+// Java 中每个对象 都有一个对象头
+// 具体暂时不解释 其中有一个"标志位" 描述当前对象有没有被加锁
+// Java 中的锁是 普适 的
+// 任何一个对象拿出来 都能作为锁对象使用(任何一个对象都有对象头 都包含了"是否加锁"标志)
